@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "Billion-context probe",
+    "description": "Diagnoses and repairs the three billion-context defects behind slow model responses: unrecognised SSE terminal frames, costly long-session request rebuilding, and the missing link between local rebuild time and TTFT."
+  },
+  "tools": {
+    "bili_doctor": {
+      "title": "Billion-context probe",
+      "description": "Reports the profile paths, store size, log location, patch state of every kernel copy, and a verdict with the next action."
+    },
+    "bili_patch": {
+      "title": "Apply kernel patches",
+      "description": "Anchors the five kernel patches into billion-context builds. Dry run by default; writes only when allowApply is set."
+    },
+    "bili_restore": {
+      "title": "Restore kernel backups",
+      "description": "Restores a kernel file from its timestamped backup copy."
+    },
+    "bili_logscan": {
+      "title": "Scan proxy log",
+      "description": "Summarises the tail of bili.log into request counts, endpoint split, truncation rate, local rebuild time, ingest cost, WAL size, and fold drift."
+    },
+    "bili_patch_catalog": {
+      "title": "List patch catalog",
+      "description": "Lists the five patches, their anchors, and whether each is applied, missing, or drifted in each kernel copy."
+    },
+    "bili_latency_probe": {
+      "title": "Probe upstream latency",
+      "description": "Times one minimal streaming request against the configured OpenAI-compatible gateway and reports connect, first token, and total separately. Pair it with the log scan: a fast probe next to a slow local rebuild puts the cost on billion-context, not on the model or the network."
+    }
+  }
+}

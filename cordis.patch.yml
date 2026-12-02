@@ -1,0 +1,37 @@
+# dsh-bili-probe bundle patch.
+#
+# Mounts one plugin entry that registers the `bili_*` diagnostic/repair tool
+# family.  It is a READ-MOSTLY doctor: every write is explicit, backed up, and
+# reversible (see lib/kernel.js — backups land next to the patched file as
+# `<name>.bak-<ts>` and `--restore` puts the pristine bytes back).
+#
+# Install (on a machine that wants it):
+#   dsh plugin --profile desktop add file:C:/path/to/dsh-bili-probe
+# then add the package name to dsh.profile.bundles in the profile's package.json
+# and restart DSH.
+#
+# Nothing here touches billion-context's own config file
+# (~/.config/billion-context/billion-context.json).  That separation is the
+# whole point of shipping this as a plugin instead of hand-editing kernels.
+- insert:
+    - id: bili-probe
+      name: dsh-bili-probe
+      config:
+        # Where billion-context keeps its unified store.  Empty = auto-detect
+        # from %LOCALAPPDATA% / $HOME /.local/share.
+        storageDir: ''
+        # billion-context admin proxy port (its `start --port`).  Empty =
+        # auto-detect by reading the running process command line.
+        proxyPort: 0
+        # How many trailing bytes of bili.log to scan by default.  The log can
+        # reach hundreds of MB; 4 MiB is a few seconds' worth on a busy box and
+        # is enough to see the truncation storm.
+        logTailBytes: 4194304
+        # OpenAI-compatible gateway used only by `bili_latency_probe`.  Leave
+        # empty to keep that tool disabled with a clear message instead of
+        # guessing a port.
+        gatewayUrl: 'http://127.0.0.1:8327'
+        # Model the probe asks for.  Empty disables the probe.
+        probeModel: 'deepseek-v4.1-flash'
+        # Never write to disk unless a tool is explicitly asked with apply:true.
+        allowApply: false

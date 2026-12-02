@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "billion-context 探针",
+    "description": "诊断并修复导致模型响应缓慢的三个 billion-context 缺陷：SSE 终止帧识别失败、长会话重建请求耗时、本地重建耗时与 TTFT 之间缺少关联。"
+  },
+  "tools": {
+    "bili_doctor": {
+      "title": "billion-context 探针",
+      "description": "报告 profile 路径、状态库大小、日志位置、每份内核副本的补丁状态，并给出结论与下一步动作。"
+    },
+    "bili_patch": {
+      "title": "打内核补丁",
+      "description": "把五处内核补丁按锚点写入 billion-context 构建产物。默认只演练；仅在 allowApply 打开时落盘。"
+    },
+    "bili_restore": {
+      "title": "还原内核备份",
+      "description": "从带时间戳的备份副本还原内核文件。"
+    },
+    "bili_logscan": {
+      "title": "扫描代理日志",
+      "description": "把 bili.log 尾部汇总为请求数、端点分布、流截断率、本地重建耗时、写入成本、WAL 大小与折叠漂移。"
+    },
+    "bili_patch_catalog": {
+      "title": "补丁目录",
+      "description": "列出五处补丁、各自锚点，以及在每份内核副本中是已打、缺失还是锚点漂移。"
+    },
+    "bili_latency_probe": {
+      "title": "延迟探测",
+      "description": "对已配置的 OpenAI 兼容网关发一次最小流式请求，分别报告建连、首 token 与总耗时。配合 bili_logscan 使用：探测快而本地重建慢，就说明瓶颈不在模型也不在网络。"
+    }
+  }
+}
