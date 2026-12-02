@@ -1,38 +1,72 @@
 {
   "format": 1,
-  "title": { "zh": "YG 的 DSH 插件索引", "en": "YG's DSH Plugin Index" },
+  "title": {
+    "zh": "YG 的 DSH 插件索引",
+    "en": "YG's DSH Plugin Index"
+  },
   "description": {
     "zh": "自建插件索引。收录本机在用、已实测可安装的 DSH 组合包。",
     "en": "A self-hosted plugin index listing DSH bundles that are verified installable."
   },
   "metadata": {
     "categories": {
-      "diagnostics": { "title": { "zh": "诊断与观测", "en": "Diagnostics" } }
+      "diagnostics": {
+        "title": {
+          "zh": "诊断与观测",
+          "en": "Diagnostics"
+        }
+      }
     },
     "labels": {
-      "verified": { "title": { "zh": "本机实测通过", "en": "Verified locally" } }
+      "verified": {
+        "title": {
+          "zh": "本机实测通过",
+          "en": "Verified locally"
+        }
+      }
     },
     "sortKeys": {
-      "added": { "title": { "zh": "收录时间", "en": "Added" }, "order": "desc" }
+      "added": {
+        "title": {
+          "zh": "收录时间",
+          "en": "Added"
+        },
+        "order": "desc"
+      }
     }
   },
   "plugins": [
     {
       "name": "dsh-bili-probe",
-      "title": { "zh": "billion-context 探针", "en": "Billion-context probe" },
+      "title": {
+        "zh": "billion-context 探针",
+        "en": "Billion-context probe"
+      },
       "description": {
         "zh": "测量模型响应慢到底慢在哪：billion-context 内核补丁状态、从日志算出的截断率与本地重建耗时，以及上游延迟探针。",
         "en": "Measures where a slow model response actually goes: billion-context kernel patch state, log-derived truncation rate and local rebuild cost, and an upstream latency probe."
       },
-      "icon": "https://raw.githubusercontent.com/GitUser-520/dsh-bili-probe/main/icon.svg",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJCaWxsaW9uLWNvbnRleHQgaGFyZGVuaW5nIj4KICA8dGl0bGU+YmlsbGlvbi1jb250ZXh0IOS/ruWkjTwvdGl0bGU+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTMiIGZpbGw9IiMxMjMwM2YiLz4KICA8cGF0aCBkPSJNMTQgMjBoMjBhOSA5IDAgMCAxIDAgMThIMjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRmYzNmNyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xNCA0NGgyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGZjM2Y3IiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPHBhdGggZD0iTTQwIDMzbDcgNS03IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYjc0ZCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
       "author": "YG",
       "homepage": "https://github.com/GitUser-520/dsh-bili-probe",
-      "repository": { "url": "https://github.com/GitUser-520/dsh-bili-probe" },
+      "repository": {
+        "url": "https://github.com/GitUser-520/dsh-bili-probe"
+      },
       "metadata": {
         "category": "diagnostics",
-        "keywords": ["billion-context", "latency", "diagnostics", "probe", "logscan"],
-        "labels": ["verified"],
-        "sortKeys": { "added": 1764668800 }
+        "keywords": [
+          "billion-context",
+          "latency",
+          "diagnostics",
+          "probe",
+          "logscan"
+        ],
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "added": 1764668800
+        }
       },
       "versions": [
         {
@@ -43,7 +77,9 @@
             "url": "https://github.com/GitUser-520/dsh-bili-probe",
             "commit": "c0a6e7c2465a5df2950f4d161d0bc32b5408aa18"
           },
-          "engines": { "dsh": ">=0.2.1-rc.1 <0.3.0" }
+          "engines": {
+            "dsh": ">=0.2.1-rc.1 <0.3.0"
+          }
         }
       ]
     }
